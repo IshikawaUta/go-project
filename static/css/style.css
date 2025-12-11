@@ -1,0 +1,211 @@
+/* Import font bergaya monospace/futuristik dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+
+/* Variabel CSS untuk warna neon */
+:root {
+    --neon-blue: #00ffff;
+    --neon-pink: #ff007f;
+    --dark-bg: #111;
+    --secondary-bg: #222;
+}
+
+body {
+    background-color: var(--dark-bg) !important;
+    color: var(--neon-blue) !important;
+    font-family: 'Share Tech Mono', monospace; /* Font teks utama */
+    padding-top: 20px;
+}
+
+h1, h2, h3, .display-3 {
+    font-family: 'Major Mono Display', monospace; /* Font judul */
+    text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue), 0 0 15px rgba(0, 255, 255, 0.5); /* Efek Neon Blue */
+}
+
+/* Kustomisasi Bootstrap untuk tema gelap */
+.bg-dark {
+    background-color: var(--dark-bg) !important;
+}
+
+.text-warning {
+    color: var(--neon-pink) !important; /* Ubah 'warning' menjadi pink neon */
+    text-shadow: 0 0 3px var(--neon-pink);
+}
+
+.text-primary {
+    color: var(--neon-blue) !important; /* Ubah 'primary' menjadi blue neon */
+}
+
+.bg-primary {
+    background-color: var(--neon-blue) !important;
+}
+
+/* Efek glitch/border pada kartu */
+.cyberpunk-card {
+    background-color: var(--secondary-bg) !important;
+    border: 2px solid var(--neon-pink) !important;
+    box-shadow: 0 0 10px var(--neon-pink);
+    min-height: 220px;
+    transition: all 0.3s ease-in-out;
+}
+
+.cyberpunk-card:hover {
+    border-color: var(--neon-blue) !important;
+    box-shadow: 0 0 20px var(--neon-blue);
+    transform: translateY(-5px);
+}
+
+/* Tombol (Button) */
+.btn-outline-danger {
+    color: var(--neon-pink) !important;
+    border-color: var(--neon-pink) !important;
+    box-shadow: 0 0 5px var(--neon-pink);
+    transition: all 0.3s ease;
+}
+
+.btn-outline-danger:hover {
+    color: var(--dark-bg) !important;
+    background-color: var(--neon-pink) !important;
+    border-color: var(--neon-pink) !important;
+    box-shadow: 0 0 15px var(--neon-pink);
+}
+
+/* Badge untuk skill */
+.badge.bg-primary {
+    color: var(--dark-bg) !important;
+    background-color: var(--neon-blue) !important;
+    box-shadow: 0 0 5px var(--neon-blue);
+}
+
+/* Garis pemisah */
+hr.border-secondary {
+    border-top: 1px solid var(--neon-pink) !important;
+    opacity: 0.5;
+}
+
+/* Footer bergaya terminal */
+footer {
+    background-color: #000 !important;
+    border-top: 1px dashed var(--neon-blue);
+}
+
+.glitch-text {
+    /* Pastikan H1 menggunakan font yang bagus */
+    font-family: 'Major Mono Display', monospace;
+    font-size: 3rem; /* Sesuaikan ukuran */
+    
+    /* Posisi relatif penting untuk glitch effect */
+    position: relative;
+    
+    /* Efek Neon Blue pada teks */
+    color: var(--neon-blue);
+    text-shadow: 0 0 5px var(--neon-blue);
+    
+    /* Memicu animasi glitch */
+    animation: glitch-anim 4s infinite linear alternate-reverse;
+}
+
+/* Pseudo-elemen untuk membuat lapisan glitch */
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-glitch); /* Mengambil teks dari data-glitch attribute */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Layer Glitch Merah/Pink */
+.glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--neon-pink);
+    clip: rect(44px, 450px, 56px, 0); /* Menggeser sebagian kecil teks */
+    animation: glitch-anim-before 2s infinite linear alternate-reverse;
+}
+
+/* Layer Glitch Cyan */
+.glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--neon-blue);
+    clip: rect(66px, 450px, 88px, 0); /* Menggeser sebagian kecil teks */
+    animation: glitch-anim-after 3s infinite linear alternate-reverse;
+}
+
+
+/* Keyframes untuk Glitch Effect */
+@keyframes glitch-anim {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
+@keyframes glitch-anim-before {
+    0% { clip: rect(24px, 9999px, 80px, 0); }
+    10% { clip: rect(80px, 9999px, 16px, 0); }
+    20% { clip: rect(64px, 9999px, 32px, 0); }
+    30% { clip: rect(92px, 9999px, 48px, 0); }
+    /* ... Tambahkan lebih banyak langkah untuk efek glitch yang lebih acak ... */
+}
+
+@keyframes glitch-anim-after {
+    0% { clip: rect(100px, 9999px, 12px, 0); }
+    15% { clip: rect(56px, 9999px, 72px, 0); }
+    35% { clip: rect(12px, 9999px, 28px, 0); }
+    55% { clip: rect(72px, 9999px, 88px, 0); }
+    /* ... Tambahkan lebih banyak langkah ... */
+}
+
+body.light-mode {
+    background-color: #000000 !important; /* Hitam pekat */
+    color: #00ff00 !important; /* Teks hijau neon */
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* Judul dalam Light Mode */
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode .display-3 {
+    color: #00ff00 !important; 
+    text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff0040; /* Efek neon hijau */
+}
+
+/* Kartu dalam Light Mode */
+body.light-mode .cyberpunk-card {
+    background-color: #0a0a0a !important; 
+    border: 2px solid #00ff00 !important;
+    box-shadow: 0 0 8px #00ff00;
+}
+
+body.light-mode .cyberpunk-card:hover {
+    border-color: #ff0000 !important; /* Border merah saat hover */
+    box-shadow: 0 0 15px #ff0000;
+}
+
+/* Tombol (Button) dalam Light Mode */
+body.light-mode .btn-outline-danger {
+    color: #00ff00 !important;
+    border-color: #00ff00 !important;
+    box-shadow: 0 0 5px #00ff00;
+}
+
+body.light-mode .btn-outline-danger:hover {
+    color: #000 !important;
+    background-color: #00ff00 !important;
+    border-color: #00ff00 !important;
+}
+
+/* Navigasi dan HR */
+body.light-mode .bg-black {
+    background-color: #050505 !important;
+    border-color: #00ff00 !important;
+}
+
+body.light-mode hr.border-secondary {
+    border-top: 1px solid #00ff00 !important;
+}

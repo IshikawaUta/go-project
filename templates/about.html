@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ABOUT // {{.Name}}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<button id="theme-toggle" class="btn btn-sm btn-outline-warning ms-3 mb-3">
+    [ TOGGLE MODE ]
+</button>
+<body class="dark-mode">
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top border-bottom border-primary">
+        <div class="container">
+            <a class="navbar-brand text-danger" href="/">// PORTFOLIO //</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link text-primary" href="/">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link text-primary" href="/about">ABOUT</a></li>
+                    <li class="nav-item"><a class="nav-link text-primary" href="/contact">CONTACT</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h2 class="text-danger mb-4">[ BIO-LOG ]</h2>
+        <div class="card bg-secondary text-light border-warning cyberpunk-card p-4">
+            <p class="lead" style="white-space: pre-wrap;">{{.AboutText}}</p>
+            <p class="mt-4 text-warning">:: END OF RECORD ::</p>
+        </div>
+    </div>
+    
+    <footer class="text-center py-3 bg-black text-secondary">
+        <small>// END TRANSMISSION // 2077 //</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/theme.js"></script>
+</body>
+</html>
