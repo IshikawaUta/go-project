@@ -31,7 +31,7 @@ Anda dapat menjalankan server Go ini dengan langkah-langkah berikut:
 Pastikan struktur direktori Anda sesuai dengan apa yang diharapkan oleh `main.go`:
 
 ```
-go-portfolio/
+go-project/
 ├── main.go               # Kode sumber server Go
 ├── templates/
 │   ├── index.html        # Halaman utama
@@ -53,7 +53,7 @@ go-portfolio/
 Meskipun proyek ini tidak menggunakan *external module* yang kompleks, Anda mungkin perlu menginisialisasi modul Go:
 
 ```bash
-go mod init go-portfolio
+go mod init go-project
 go mod tidy
 ```
 
@@ -148,5 +148,5 @@ Menangani logika *theme toggle*:
 
 Menggunakan *multi-stage build*:
 
-1.  **STAGE 1 (`golang:1.25-alpine`)**: Meng-*compile* aplikasi Go menjadi *binary* statis (`/go-portfolio`).
+1.  **STAGE 1 (`golang:1.25-alpine`)**: Meng-*compile* aplikasi Go menjadi *binary* statis (`/go-project`).
 2.  **STAGE 2 (`alpine:latest`)**: Membuat *image* produksi minimal. Hanya menyalin *binary* yang sudah dikompilasi, folder `templates`, dan `static` untuk menghasilkan *image* yang sangat kecil.
